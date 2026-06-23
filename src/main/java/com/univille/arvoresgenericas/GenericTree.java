@@ -23,6 +23,13 @@ public class GenericTree<T> {
     }
 
     /**
+     * Cria uma árvore vazia, sem nó raiz ({@code root == null}).
+     */
+    public GenericTree() {
+        this.root = null;
+    }
+
+    /**
      * Retorna o nó raiz da árvore.
      *
      * @return o nó raiz
@@ -36,14 +43,17 @@ public class GenericTree<T> {
      *
      * <p>A altura é definida como o número de arestas no caminho mais longo
      * da raiz até a folha mais profunda. Uma árvore com apenas a raiz possui
-     * altura 0.</p>
+     * altura 0 e uma árvore vazia ({@code root == null}) possui altura -1.</p>
      *
      * <p><b>Complexidade:</b> O(n), onde n é o número de nós da árvore, pois
      * cada nó é visitado exatamente uma vez.</p>
      *
-     * @return a altura da árvore
+     * @return a altura da árvore, ou -1 se a árvore estiver vazia
      */
     public int height() {
+        if (this.root == null) {
+            return -1;
+        }
         return height(this.root);
     }
 
@@ -70,10 +80,15 @@ public class GenericTree<T> {
      * Imprime os elementos da árvore no console em percurso pré-ordem
      * (visita o nó antes de seus filhos).
      *
+     * <p>Se a árvore estiver vazia ({@code root == null}), nada é impresso.</p>
+     *
      * <p><b>Complexidade:</b> O(n), onde n é o número de nós da árvore, pois
      * cada nó é visitado e impresso exatamente uma vez.</p>
      */
     public void preOrder() {
+        if (this.root == null) {
+            return;
+        }
         preOrder(this.root);
     }
 
@@ -95,10 +110,15 @@ public class GenericTree<T> {
      * Imprime os elementos da árvore no console em percurso pós-ordem
      * (visita os filhos antes do nó).
      *
+     * <p>Se a árvore estiver vazia ({@code root == null}), nada é impresso.</p>
+     *
      * <p><b>Complexidade:</b> O(n), onde n é o número de nós da árvore, pois
      * cada nó é visitado e impresso exatamente uma vez.</p>
      */
     public void postOrder() {
+        if (this.root == null) {
+            return;
+        }
         postOrder(this.root);
     }
 

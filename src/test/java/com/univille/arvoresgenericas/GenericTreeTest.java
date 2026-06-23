@@ -1,7 +1,7 @@
 package com.univille.arvoresgenericas;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -85,11 +85,11 @@ class GenericTreeTest {
     }
 
     @Test
-    @DisplayName("Árvore 'vazia' (raiz com dado nulo) deve ter altura 0 e raiz existente")
+    @DisplayName("Árvore vazia (sem raiz) deve ter altura -1 e raiz nula")
     void heightEmptyTree() {
-        GenericTree<String> tree = new GenericTree<>(null);
-        assertNotNull(tree.getRoot());
-        assertEquals(0, tree.height());
+        GenericTree<String> tree = new GenericTree<>();
+        assertNull(tree.getRoot());
+        assertEquals(-1, tree.height());
     }
 
     @Test
