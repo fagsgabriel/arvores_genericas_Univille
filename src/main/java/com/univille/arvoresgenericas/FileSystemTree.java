@@ -33,6 +33,12 @@ public class FileSystemTree {
         private final List<FSNode> children;
 
         /**
+         * Tamanho total (próprio + subárvore) memoizado. O valor {@code -1}
+         * indica que o total ainda não foi calculado.
+         */
+        private long computedSize = -1L;
+
+        /**
          * Cria um novo nó com o nome e o tamanho informados.
          *
          * @param name nome do arquivo ou diretório
@@ -127,7 +133,11 @@ public class FileSystemTree {
      * Calcula o tamanho total de um nó usando percurso em pós-ordem.
      *
      * <p>Os tamanhos dos filhos são somados antes de adicionar o tamanho
-     * próprio do nó, caracterizando o percurso em pós-ordem.</p>
+     * próprio do nó, caracterizando o percurso em pós-ordem. O resultado é
+     * memoizado no campo {@code computedSize} de cada nó, de modo que cada nó
+     * tem seu tamanho calculado apenas uma vez. Chamadas subsequentes para o
+     * mesmo nó retornam o valor em cache em tempo O(1), tornando o cálculo de
+     * toda a árvore O(n) no total.</p>
      *
      * @param node o nó cuja soma de tamanhos será calculada
      * @return o tamanho total em bytes do nó e de toda a sua subárvore;
@@ -137,11 +147,15 @@ public class FileSystemTree {
         if (node == null) {
             return 0L;
         }
+        if (node.computedSize >= 0L) {
+            return node.computedSize;
+        }
         long total = 0L;
         for (FSNode child : node.getChildren()) {
             total += totalSize(child);
         }
-        return total + node.getSize();
+        node.computedSize = total + node.getSize();
+        return node.computedSize;
     }
 
     /**
@@ -149,7 +163,10 @@ public class FileSystemTree {
      * crescente por nível e o tamanho total de cada nó.
      *
      * <p>O nó é impresso antes de seus filhos, caracterizando o percurso em
-     * pré-ordem.</p>
+     * pré-ordem. O tamanho total exibido é obtido via {@link #totalSize(FSNode)},
+     * que memoiza o resultado: a primeira chamada (na raiz) calcula a árvore
+     * inteira em O(n) e as demais reaproveitam o valor em cache, mantendo a
+     * impressão completa em O(n).</p>
      *
      * @param node   o nó a ser impresso
      * @param indent o prefixo de indentação para o nível atual
